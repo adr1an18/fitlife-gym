@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS tb_usuario (
     contrasena VARCHAR(100) NOT NULL,
     correo VARCHAR(100) NOT NULL,
     rol VARCHAR(20) NOT NULL,
+    estado TINYINT(1) NOT NULL DEFAULT 1,
+    fec_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     id_cliente INT NULL,
     PRIMARY KEY (id_usuario),
     CONSTRAINT uq_usuario_nombre UNIQUE (nombre_usuario)
@@ -190,3 +192,4 @@ INSERT IGNORE INTO tb_pago (id_pago, id_matricula, monto, fecha_pago, metodo_pag
 (4, 4, 199.00, '2026-10-01', 'Yape');
 
 COMMIT;
+
