@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/diseno :: cabecera('Registro')}"></head>
+<body>
+
+<nav th:replace="~{fragmentos/diseno :: menu}"></nav>
+
+<section class="container my-5" style="max-width: 560px;">
+    <h1 class="fw-bold text-center mb-2">Crear cuenta</h1>
+    <p class="text-center text-secondary mb-4">Regístrate para matricularte y recibir tus comprobantes en Gmail.</p>
+
+    <div th:if="${errorRegistro != null}" class="alert alert-danger" th:text="${errorRegistro}"></div>
+
+    <form th:action="@{/registro}" method="post" class="border rounded p-4">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Nombres</label>
+                <input type="text" name="nombres" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Apellidos</label>
+                <input type="text" name="apellidos" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">DNI</label>
+                <input type="text" name="dni" maxlength="8" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Teléfono</label>
+                <input type="text" name="telefono" class="form-control" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Correo Gmail (para comprobantes)</label>
+                <input type="email" name="correo" class="form-control" placeholder="tucorreo@gmail.com" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Usuario</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-danger w-100 fw-semibold">Registrarme</button>
+            </div>
+        </div>
+    </form>
+
+    <p class="text-center mt-3">
+        ¿Ya tienes cuenta? <a th:href="@{/login}" class="text-warning">Inicia sesión aquí</a>
+    </p>
+</section>
+
+<footer th:replace="~{fragmentos/diseno :: pie}"></footer>
+</body>
+</html>

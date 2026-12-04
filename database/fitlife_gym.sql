@@ -124,3 +124,5 @@ FROM tb_entrenador e
 LEFT JOIN tb_clase c
     ON c.id_entrenador = e.id_entrenador
 ORDER BY e.id_entrenador, c.id_clase;
+
+select * from planes;

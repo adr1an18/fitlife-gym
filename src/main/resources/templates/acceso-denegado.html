@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/diseno :: cabecera('Acceso denegado')}"></head>
+<body>
+
+<nav th:replace="~{fragmentos/diseno :: menu}"></nav>
+
+<section class="container my-5 text-center">
+    <h1 class="fw-bold">Acceso denegado</h1>
+    <p class="lead">Tu rol no tiene permiso para entrar a esta página.</p>
+    <a th:href="@{/}" class="btn btn-danger">Volver al inicio</a>
+</section>
+
+<footer th:replace="~{fragmentos/diseno :: pie}"></footer>
+
+</body>
+</html>

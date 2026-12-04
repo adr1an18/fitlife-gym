@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/diseno :: cabecera('Gráficas')}"></head>
+<body>
+
+<nav th:replace="~{fragmentos/diseno :: menu}"></nav>
+
+<section class="container my-5">
+    <h1 class="fw-bold text-center mb-2">Panel de Gráficas y Estadísticas</h1>
+    <p class="text-center text-secondary mb-4">Resumen en tiempo real de ingresos y matrículas de FitLife GYM.</p>
+
+    <div class="row g-3 mb-5 text-center">
+        <div class="col-md-4">
+            <div class="border border-warning rounded p-4 bg-dark">
+                <span class="text-secondary small text-uppercase">Clientes Registrados</span>
+                <h2 class="fw-bold text-warning mt-2 mb-0" th:text="${totalClientes}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border border-danger rounded p-4 bg-dark">
+                <span class="text-secondary small text-uppercase">Matrículas Activas</span>
+                <h2 class="fw-bold text-danger mt-2 mb-0" th:text="${totalMatriculas}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border border-success rounded p-4 bg-dark">
+                <span class="text-secondary small text-uppercase">Ingresos Totales</span>
+                <h2 class="fw-bold text-success mt-2 mb-0" th:text="'S/ ' + ${#numbers.formatDecimal(totalRecaudado, 1, 2)}">S/ 0.00</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="border rounded p-4 h-100">
+                <h5 class="fw-bold text-center mb-3">Ingresos por Método de Pago (S/)</h5>
+                <canvas id="graficoMetodos"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="border rounded p-4 h-100">
+                <h5 class="fw-bold text-center mb-3">Matrículas por Plan</h5>
+                <canvas id="graficoPlanes"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragmentos/diseno :: pie}"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+    const metodosLabels = /*[[${metodosLabels}]]*/ [];
+    const metodosValores = /*[[${metodosValores}]]*/ [];
+    const planesLabels = /*[[${planesLabels}]]*/ [];
+    const planesValores = /*[[${planesValores}]]*/ [];
+
+    new Chart(document.getElementById('graficoMetodos'), {
+        type: 'bar',
+        data: {
+            labels: metodosLabels,
+            datasets: [{
+                label: 'Soles (S/)',
+                data: metodosValores,
+                backgroundColor: ['#dc3545', '#ffc107', '#0dcaf0', '#198754']
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { ticks: { color: '#f1f1f1' } },
+                y: { ticks: { color: '#f1f1f1' } }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('graficoPlanes'), {
+        type: 'doughnut',
+        data: {
+            labels: planesLabels,
+            datasets: [{
+                data: planesValores,
+                backgroundColor: ['#ffc107', '#dc3545', '#0d6efd', '#20c997']
+            }]
+        },
+        options: {
+            plugins: {
+                legend: { labels: { color: '#f1f1f1' } }
+            }
+        }
+    });
+</script>
+</body>
+</html>

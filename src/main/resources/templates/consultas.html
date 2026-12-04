@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/diseno :: cabecera('Consultas')}"></head>
+<body>
+
+<nav th:replace="~{fragmentos/diseno :: menu}"></nav>
+
+<section class="container my-5">
+    <h1 class="fw-bold text-center mb-2">Módulo de Consultas y Tipo de Cambio</h1>
+    <p class="text-center text-secondary mb-4">Busca matrículas por DNI, cliente o plan y consulta tarifas en USD.</p>
+
+    <!-- Tarjeta API Externa: Tipo de cambio PEN -> USD -->
+    <div class="alert alert-dark border-warning d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <strong class="text-warning">API Tipo de Cambio en vivo (PEN → USD):</strong>
+            <span id="textoTipoCambio" class="ms-2">Consultando tasa actual...</span>
+        </div>
+        <span class="badge bg-warning text-dark">ExchangeRate API</span>
+    </div>
+
+    <!-- Buscador -->
+    <form th:action="@{/consultas}" method="get" class="row g-2 mb-4">
+        <div class="col-md-9">
+            <input type="text" name="filtro" th:value="${filtro}" class="form-control"
+                   placeholder="Buscar por DNI, nombre del cliente o plan...">
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-danger w-100 fw-semibold">Buscar</button>
+            <a th:href="@{/consultas}" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+    </form>
+
+    <!-- Tabla de resultados -->
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID Matrícula</th>
+                    <th>DNI</th>
+                    <th>Cliente</th>
+                    <th>Plan</th>
+                    <th>Monto (S/)</th>
+                    <th>Equivalente (USD)</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="r : ${resultados}">
+                    <td th:text="${r.idMatricula}"></td>
+                    <td th:text="${r.dni}"></td>
+                    <td th:text="${r.cliente}"></td>
+                    <td th:text="${r.plan}"></td>
+                    <td th:text="'S/ ' + ${#numbers.formatDecimal(r.precio, 1, 2)}"></td>
+                    <td class="monto-usd text-warning fw-semibold" th:data-soles="${r.precio}">Calculando...</td>
+                    <td th:text="${r.inicio}"></td>
+                    <td th:text="${r.fin}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(resultados)}">
+                    <td colspan="8" class="text-center text-secondary py-4">No se encontraron matrículas con ese criterio.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer th:replace="~{fragmentos/diseno :: pie}"></footer>
+
+<script>
+    fetch('https://open.er-api.com/v6/latest/PEN')
+        .then(res => res.json())
+        .then(data => {
+            const tasaUsd = data.rates.USD;
+            document.getElementById('textoTipoCambio').textContent = `1 PEN = ${tasaUsd.toFixed(4)} USD`;
+            document.querySelectorAll('.monto-usd').forEach(celda => {
+                const soles = parseFloat(celda.getAttribute('data-soles')) || 0;
+                celda.textContent = `$ ${(soles * tasaUsd).toFixed(2)} USD`;
+            });
+        })
+        .catch(() => {
+            document.getElementById('textoTipoCambio').textContent = 'No disponible sin conexión';
+        });
+</script>
+</body>
+</html>

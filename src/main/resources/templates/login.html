@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/diseno :: cabecera('Iniciar sesión')}"></head>
+<body>
+
+<nav th:replace="~{fragmentos/diseno :: menu}"></nav>
+
+<section class="container my-5" style="max-width: 440px;">
+    <h1 class="fw-bold text-center mb-2">Iniciar sesión</h1>
+    <p class="text-center text-secondary mb-4">Accede a tu cuenta de FitLife GYM</p>
+
+    <div th:if="${param.error}" class="alert alert-danger text-center">
+        Usuario o contraseña incorrectos.
+    </div>
+    <div th:if="${param.logout}" class="alert alert-info text-center">
+        Has cerrado sesión correctamente.
+    </div>
+    <div th:if="${exitoRegistro != null}" class="alert alert-success text-center" th:text="${exitoRegistro}"></div>
+
+    <form th:action="@{/login}" method="post" class="border rounded p-4">
+        <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-danger w-100 fw-semibold">Ingresar</button>
+    </form>
+
+    <p class="text-center mt-3">
+        ¿Eres nuevo? <a th:href="@{/registro}" class="text-warning">Créate una cuenta aquí</a>
+    </p>
+</section>
+
+<footer th:replace="~{fragmentos/diseno :: pie}"></footer>
+</body>
+</html>
